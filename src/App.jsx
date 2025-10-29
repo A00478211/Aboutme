@@ -13,10 +13,10 @@ function App() {
   if (currentView === 'about') {
     currentMainContent = <AboutMe />;
   } else if (currentView === 'town') {
-    // When MyTown is selected, call the component (which returns an object)
-    const townData = MyTown();
-    currentMainContent = townData.mainContent; // The image and description
-    currentHeaderWeather = townData.weatherComponent; // The Weather component 
+    // Render the MyTown component directly. MyTown already includes its
+    // internal Weather component and layout, so we should not call it like
+    // a plain function (that pattern returns JSX, not an object).
+    currentMainContent = <MyTown />;
   }
 
   return (
