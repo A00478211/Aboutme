@@ -1,0 +1,304 @@
+/* src/App.css (COMPLETE FINAL STYLING) */
+
+/* 1. Reset Browser Defaults for Full Viewport Height (Full Page Look) */
+html, body, #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    /* Ensure the elements cover the entire viewport height */
+    min-height: 100vh; 
+    box-sizing: border-box; 
+}
+
+.app-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box; 
+    font-family: Arial, sans-serif;
+}
+
+/* 2. Navigation Styling */
+.navbar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.navbar button {
+    padding: 12px 20px;
+    border: 1px solid #007bff;
+    background-color: white;
+    color: #007bff;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 1.1em;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.navbar button.active {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+    box-shadow: 0 4px 6px rgba(0, 123, 255, 0.2);
+}
+
+/* src/App.css (Modify .content) */
+.content {
+    /* Remove padding and border-radius from the outer container */
+    padding: 0; 
+    border: none;
+    border-radius: 0;
+    box-shadow: none; 
+    /* The border and shadow will be moved to the individual views */
+}
+
+/* 3. About Me / Resume Content Styling (Increased Font Sizes) */
+
+.about-me-view {
+    position: relative;
+}
+
+.header-image {
+    width: 100%;
+    height: 180px; /* Adjusted height */
+    object-fit: cover; 
+    border-radius: 8px 8px 0 0; 
+    margin-bottom: -75px; /* Pulls profile up (half of new profile height) */
+}
+
+.profile-content {
+    padding: 20px;
+}
+
+.profile-picture {
+    width: 150px; /* Increased from 120px */
+    height: 150px; /* Increased from 120px */
+    
+    /* Ensure no distortion */
+    object-fit: cover;
+    object-position: center; 
+    
+    border-radius: 50%; /* Circular */
+    border: 5px solid white; 
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    margin-top: -75px; /* Must be HALF the new height (150px/2) */
+    margin-bottom: 20px;
+}
+
+.about-me-view h2 {
+    font-size: 1.8em; /* Increased size */
+    margin-bottom: 10px;
+}
+
+.about-me-view .summary-section {
+    font-size: 1.1em; /* Increased size */
+    font-style: italic;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.experience-section h3 {
+    font-size: 1.4em; /* Increased size */
+    margin-top: 20px;
+}
+
+.about-me-view ul {
+    list-style-type: square;
+    padding-left: 20px;
+}
+
+.about-me-view li {
+    font-size: 1.1em; /* Increased size */
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+/* 4. Weather Component Styling (Increased Sizes) */
+.weather-component {
+    margin-top: 30px;
+    padding: 20px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.weather-icon {
+    width: 120px; /* Increased from 80px */
+    height: 120px; /* Increased from 80px */
+    margin: 15px 0;
+}
+
+.temperature {
+    font-size: 2.5em; /* Increased from 2em */
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+/* src/App.css (Enhanced Styling for Interactive Switch Toggle) */
+
+/* Container to center and align the switch */
+.toggle-switch-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 15px;
+    margin-bottom: 25px;
+    gap: 12px; /* Increased gap */
+}
+
+.switch-label {
+    font-size: 1.2em; /* Slightly larger text */
+    font-weight: bold;
+    color: #495057; /* Darker neutral color */
+    transition: color 0.3s;
+}
+
+/* Style the active label based on the checked state */
+/* When unchecked (Celsius), highlight the Celsius label */
+.toggle-switch-container input:not(:checked) ~ .switch-label:first-of-type {
+    color: #007bff; /* Bright blue for active C */
+}
+/* When checked (Fahrenheit), highlight the Fahrenheit label */
+.toggle-switch-container input:checked ~ .switch-label:last-of-type {
+    color: #007bff; /* Bright blue for active F */
+}
+
+
+/* The outer container for the switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 70px; /* Increased width */
+    height: 38px; /* Increased height */
+}
+
+/* Hide the default HTML checkbox */
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* The slider bar */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #e0e0e0; /* Light gray base */
+    transition: all 0.4s ease;
+    /* Add a subtle inset shadow for depth */
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* The circle knob/thumb */
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 30px; /* Matched to new height */
+    width: 30px; /* Matched to new width */
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: all 0.4s ease;
+    /* Add a pronounced drop shadow for 3D effect */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* When checked (Fahrenheit), change background color to blue gradient */
+input:checked + .slider {
+    background-color: #2196F3;
+    background-image: linear-gradient(to right, #2196F3, #0056b3);
+}
+
+/* Move the circle knob when checked */
+input:checked + .slider:before {
+    transform: translateX(32px); /* Adjusted movement for new size */
+}
+
+/* Rounded corners for a modern switch */
+.slider.round {
+    border-radius: 38px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+/* src/App.css (Adjusted for square image) */
+
+.town-image {
+    width: 100%; /* Stretches to the width of the container */
+    height: 400px; /* Fixed height (you can adjust this size) */
+    object-fit: cover; /* Crucial: crops the image to fit the container without distortion */
+    border-radius: 8px; 
+    margin-bottom: 20px;
+}
+/* src/App.css (Add these new styles) */
+
+/* Wrapper for the main content to move it down below the weather header */
+.content-wrapper {
+    margin-top: 20px;
+    /* Optional: If you want the main content to span the whole width, 
+       you might want to remove the padding/border from here and apply it directly 
+       to the AboutMe/MyTown view containers. */
+}
+
+/* Style the weather container for the header */
+.header-weather-wrapper {
+    /* Ensures the weather component appears full-width and outside the main content card */
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #f8f8f8; /* Light background for contrast */
+    border-radius: 8px;
+    text-align: right; /* Align weather information to the right */
+}
+
+/* Target the Weather component's main div to adjust its layout in the header */
+.header-weather-wrapper .weather-component {
+    margin: 0;
+    padding: 0;
+    border: none;
+    display: inline-block; /* Allows it to be aligned right */
+}
+/* src/App.css (Add Flexbox Layout for Image and Weather) */
+/* src/App.css (Find this selector) */
+.halifax-header-flex {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 30px;
+    /* Add negative margin to stretch to the edge of the old padding */
+    margin-left: -30px;
+    margin-right: -30px; 
+    padding: 30px 30px 0 30px; /* Only add padding back to the top area */
+}
+/* Add the border/shadow back to the individual views */
+.view-container { 
+    padding: 30px; 
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    margin: 0;
+}
+/* Keep the image container to stretch fully */
+.town-image-container {
+    flex: 3; 
+    min-width: 0;
+}
+/* src/App.css (Modify weather component styling) */
+.halifax-header-flex .weather-component {
+    flex: 2;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 15px;
+    background-color: transparent; /* Changed to transparent */
+    border: none; /* Removed border */
+    border-radius: 0;
+    text-align: center;
+    box-sizing: border-box;
+}
